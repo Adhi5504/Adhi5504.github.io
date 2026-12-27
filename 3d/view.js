@@ -5,9 +5,12 @@ const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-m
 const still = () => document.body.classList.contains('still');
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (6 * t - 15) + 10) };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
-const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s) });
+const seen = {};   // each script is fetched once, and models one after another so they do not slow each other down
+const add = src => seen[src] = seen[src] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s) });
 let libs; const three = () => libs = libs || add(LIB + 'three.min.js').then(() => Promise.all([add(LIB + 'GLTFLoader.js'), add(LIB + 'meshopt_decoder.js')])).then(() => MeshoptDecoder.ready);
-const model = async k => { await add('3d/' + k + '.js'); const s = atob(models[k]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); delete models[k]; return new Promise((ok, no) => { const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.parse(b.buffer, '', ok, no) }) };
+let line = Promise.resolve();
+const fetchModel = k => { const f = '3d/' + k + '.js'; return seen[f] || (seen[f] = 0, line = line.catch(() => {}).then(() => { delete seen[f]; return add(f) }), seen[f] = line) };
+const model = async k => { await fetchModel(k); const s = atob(models[k]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); delete models[k]; return new Promise((ok, no) => { const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.parse(b.buffer, '', ok, no) }) };
 
 function stage(img, exposure) {
   const box = img.parentElement, cv = document.createElement('canvas'); cv.className = 'live'; cv.setAttribute('aria-hidden', 'true'); img.after(cv);
@@ -87,5 +90,5 @@ async function pack() {
   };
   s.fit(); s.r.compile(s.scene, s.cam); tick(.016, 0); s.show(); run(sec, tick); window.__pack = () => f;
 }
-window.live3d = { car, pack };
+window.live3d = { car, pack, warm: () => three().then(() => fetchModel('car')).then(() => fetchModel('acc')) };
 })();
