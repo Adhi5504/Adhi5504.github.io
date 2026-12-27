@@ -1,12 +1,12 @@
 // Live 3D for the car and the accumulator. Everything eases toward its target each frame, so motion stays smooth at any refresh rate.
 (() => {
-const CDN = 'https://cdn.jsdelivr.net/npm/three@0.128.0/';
+const LIB = '3d/lib/';   // three.js r128 and meshoptimizer 0.18.1, both MIT
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const still = () => document.body.classList.contains('still');
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (6 * t - 15) + 10) };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s) });
-let libs; const three = () => libs = libs || add(CDN + 'build/three.min.js').then(() => Promise.all([add(CDN + 'examples/js/loaders/GLTFLoader.js'), add('https://cdn.jsdelivr.net/npm/meshoptimizer@0.18.1/meshopt_decoder.js')])).then(() => MeshoptDecoder.ready);
+let libs; const three = () => libs = libs || add(LIB + 'three.min.js').then(() => Promise.all([add(LIB + 'GLTFLoader.js'), add(LIB + 'meshopt_decoder.js')])).then(() => MeshoptDecoder.ready);
 const model = async k => { await add('3d/' + k + '.js'); const s = atob(models[k]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); delete models[k]; return new Promise((ok, no) => { const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.parse(b.buffer, '', ok, no) }) };
 
 function stage(img, exposure) {

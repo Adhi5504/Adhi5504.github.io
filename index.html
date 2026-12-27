@@ -175,7 +175,7 @@ nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-block:6px}nav
 <p>I'm Adithyaa J, a B.E. student at PSG Institute of Technology and Applied Research and Powertrain and Electrical Lead of a Formula Bharat race team.</p>
 <dl class="both"><div><dt>Electrical</dt><dd>84 V battery pack, EV charger control, power supply and fuse sizing</dd></div><div><dt>Electronics</dt><dd>KiCad circuit boards, safety logic, sensors and CAN, Verilog and FPGA design</dd></div></dl>
 <div class="links"><a href="#projects">See my projects</a><a href="https://www.linkedin.com/in/adithyaa-jaganathan5504/">LinkedIn</a></div></div>
-<figure class="me"><img src="img/adithyaa-studio.webp" alt="Portrait of Adithyaa J in a dark shirt, lit by a red lamp"></figure>
+<figure class="me"><img fetchpriority="high" src="img/adithyaa-studio.webp" alt="Portrait of Adithyaa J in a dark shirt, lit by a red lamp"></figure>
 </div>
 
 <section id="vp"><div class="vpt"><h2>Vice President, EEE Association</h2>
@@ -215,7 +215,7 @@ nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-block:6px}nav
 
 <section id="pack"><div class="stage"><div><h2>Inside the 84 V accumulator</h2><p class="soft">Scroll to take the pack apart. Scroll back to put it together.</p>
 <ul class="parts" id="parts"><li>Orange high-voltage cables link the stacks</li><li>Safety and temperature boards sit on a lift-out shelf</li><li>Contactors, fuse and battery management in the front bay</li><li>Fans along the side cool the cells</li><li>Four stacks in series, 20s14p in total</li><li>Metal case, with one stack opened to its cells</li></ul></div>
-<div class="shot"><img id="packimg" src="img/pack/x00.webp" width="1200" height="900" alt="3D model of the battery pack, which separates into cables, boards, fans, cell stacks and case as you scroll"></div></div></section>
+<div class="shot"><img id="packimg" loading="lazy" src="img/pack/x00.webp" width="1200" height="900" alt="3D model of the battery pack, which separates into cables, boards, fans, cell stacks and case as you scroll"></div></div></section>
 
 <section id="projects">
 <div class="head"><h2>Projects</h2></div>
@@ -276,7 +276,7 @@ const boards=[
 ["tsac","Accumulator indicator","Lights up when high voltage is present at the battery container."],
 ["telemetry","Telemetry board","Gathers UART, SPI and sensor data, and logs it to an SD card."]];
 const rail=$('rail'),big=$('big');
-rail.innerHTML=boards.map(([f,n,t],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="pic"><img src="img/${f}.webp" alt=""></span><b>${n}</b><span>${t}</span></button>`).join('')+'<div class="all"><button type="button" id="allon">Light up all boards</button></div>';
+rail.innerHTML=boards.map(([f,n,t],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="pic"><img src="img/${f}.webp" alt="" loading="lazy"></span><b>${n}</b><span>${t}</span></button>`).join('')+'<div class="all"><button type="button" id="allon">Light up all boards</button></div>';
 rail.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;if(!b.classList.contains('lit')){b.classList.add('lit');b.setAttribute('aria-pressed',true);return}const [f,n]=boards[b.dataset.i];$('bigname').textContent=n;$('bigimg').src=`img/${f}.webp`;$('bigimg').alt=n+', 3D render';big.showModal()});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});
 $('allon').onclick=e=>{const all=[...rail.querySelectorAll('[data-i]')],on=all.some(b=>!b.classList.contains('lit'));all.forEach((b,i)=>setTimeout(()=>{b.classList.toggle('lit',on);b.setAttribute('aria-pressed',on)},calm?0:i*90));e.target.textContent=on?'Switch all off':'Light up all boards'};
@@ -285,9 +285,9 @@ const svg=s=>`<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid meet" ari
 const wave=(y,a,f,x0=20,x1=380,env=()=>1)=>{let d='';for(let x=x0;x<=x1;x+=3)d+=(d?'L':'M')+x+' '+(y+a*env((x-x0)/(x1-x0))*Math.sin((x-x0)*f)).toFixed(1);return d};
 const cells=(c,r,x,y,s)=>Array.from({length:c*r},(_,i)=>`<rect x="${x+i%c*s}" y="${y+(i/c|0)*s}" width="${s-6}" height="${s-6}" ${i*7%5==0?`class="f blink" style="animation-delay:${-(i%9)*.2}s"`:''}/>`).join('');
 const P=[
-["Power","AI-tuned DC link for a two-way EV charger","TECHgium 2026, L&T Technology Services, team project","Simulated","Holds an 800 V bus steady through a 60 kW load jump. I built the safety layer: it keeps the AI's settings in a stable range and hands over smoothly if the AI misbehaves. In a 20 s test, error was 37% lower than a manually tuned controller.","MATLAB, Simulink",'<img src="img/p-charger.webp" alt="3D illustration of an EV charger with an 800 V DC screen, cable and plug">'],
-["Power","Smart battery management system","Team lead, Jan to Aug 2026","Built","Identifies six battery states and flags faults, checked on logged data from a 16-cell lithium-ion pack. I wrote a tool that turns the trained XGBoost model into Verilog, then synthesized and routed it for a Zynq-7000 FPGA. A live dashboard shows alerts over Bluetooth.","Verilog, Python, Vivado, Vitis HLS, Flask",'<img src="img/p-bms.webp" alt="CAD render of the open battery box with blue cells and orange connectors">'],
-["Power","IoT transformer oil monitor","Team of four, 2024. Second Prize, Project Expo","Built","A colour sensor spots darkening as the oil ages, and an LM35 tracks temperature, with Wi-Fi alerts at the limits. We measured viscosity from 25 to 100 °C and fitted it to the Arrhenius equation: ln μ = 2254/T − 9.56.","ESP32, colour sensor, LM35, LCD",'<img src="img/p-oil.webp" alt="3D illustration of the oil monitor with clear, amber and dark oil samples">']];
+["Power","AI-tuned DC link for a two-way EV charger","TECHgium 2026, L&T Technology Services, team project","Simulated","Holds an 800 V bus steady through a 60 kW load jump. I built the safety layer: it keeps the AI's settings in a stable range and hands over smoothly if the AI misbehaves. In a 20 s test, error was 37% lower than a manually tuned controller.","MATLAB, Simulink",'<img loading="lazy" src="img/p-charger.webp" alt="3D illustration of an EV charger with an 800 V DC screen, cable and plug">'],
+["Power","Smart battery management system","Team lead, Jan to Aug 2026","Built","Identifies six battery states and flags faults, checked on logged data from a 16-cell lithium-ion pack. I wrote a tool that turns the trained XGBoost model into Verilog, then synthesized and routed it for a Zynq-7000 FPGA. A live dashboard shows alerts over Bluetooth.","Verilog, Python, Vivado, Vitis HLS, Flask",'<img loading="lazy" src="img/p-bms.webp" alt="CAD render of the open battery box with blue cells and orange connectors">'],
+["Power","IoT transformer oil monitor","Team of four, 2024. Second Prize, Project Expo","Built","A colour sensor spots darkening as the oil ages, and an LM35 tracks temperature, with Wi-Fi alerts at the limits. We measured viscosity from 25 to 100 °C and fitted it to the Arrhenius equation: ln μ = 2254/T − 9.56.","ESP32, colour sensor, LM35, LCD",'<img loading="lazy" src="img/p-oil.webp" alt="3D illustration of the oil monitor with clear, amber and dark oil samples">']];
 $('list').innerHTML=P.map(([c,n,m,s,t,k,a])=>`<article data-c="${c}"><div class="art">${a}</div><div class="txt"><h3>${n}</h3><p class="soft"><em>${s}.</em> ${m.replace('&','&amp;')}</p><p>${t}</p><p class="t">${k}</p></div></article>`).join('');
 
 // team photo in depth: the people and the track are separate layers. The front layer is always a little larger than its gap behind, so no edge shows.
@@ -331,6 +331,8 @@ const pack=$('pack'),packimg=$('packimg'),steps=[...$('parts').children],when=[.
 let flat=0;const go=(el,f,plain)=>{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();f().catch(e=>{console.warn('3D fallback',e);plain()})}},{rootMargin:'1400px'});o.observe(el)};
 go(spin,window.live3d?live3d.car:async()=>{throw 0},flatCar);go(pack,window.live3d?live3d.pack:async()=>{throw 0},()=>{flat=1;load('x','pack');drawPack()});
 const drawPack=()=>{const q=pack.getBoundingClientRect(),t=Math.min(1,Math.max(0,-q.top/(q.height-innerHeight))),f=Math.min(1,Math.max(0,(t-.04)/.86));show(packimg,near('x',Math.round(f*(N-1)),0));let k=0;when.forEach((w,i)=>{if(f>=w)k=i;steps[i].classList.toggle('on',f>=w)});steps.forEach((l,i)=>l.classList.toggle('now',i==k))};
+// once the first screen is ready, fetch the 3D files quietly so they are waiting when the visitor gets there
+addEventListener('load',()=>setTimeout(()=>{if(navigator.connection&&navigator.connection.saveData)return;for(const f of ['lib/three.min','lib/GLTFLoader','lib/meshopt_decoder','car','acc']){const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=`3d/${f}.js`;document.head.append(l)}},900));
 let tick=0;
 const onScroll=()=>{tick=0;const h=document.documentElement;$('bar').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;
 if(flat)drawPack()};
