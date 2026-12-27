@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Adithyaa J</title>
+<meta property="og:title" content="Adithyaa J, Electrical and Electronics Engineer"><meta property="og:description" content="EV battery systems, power electronics, PCB and FPGA design."><meta property="og:type" content="website"><meta property="og:image" content="https://adhi5504.github.io/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Adithyaa J, Electrical and Electronics Engineering student: EV battery systems, power electronics, PCB and FPGA design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--up:#151517;--ink:#f6f3f2;--soft:#b5afae;--line:#35302f;--red:#e3121f;--hot:#ff4d55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
+section,footer,nav,.hero{padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
+section{padding-block:clamp(52px,7vw,100px)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:850;font-stretch:125%;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,4vw,46px)}
+h3{font-weight:750;font-stretch:112%;font-size:21px;line-height:1.2}
+p{max-width:64ch}img{max-width:100%;display:block}a{color:inherit;text-underline-offset:4px}
+.soft{color:var(--soft)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px 24px;background:#0a0a0bf2;border-bottom:1px solid var(--line)}
+.brk{display:none}nav a{white-space:nowrap;padding:14px 0;text-decoration:none;font-weight:600;font-size:16px;position:relative}
+nav a::after{content:"";position:absolute;inset:auto 0 8px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:none}
+nav a:first-child{margin-right:auto;font-weight:850;font-stretch:120%;white-space:nowrap}
+#pause{order:1;min-height:44px;padding:0 14px;background:none;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+#bar{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3vw;align-items:end;min-height:min(720px,88vh)}
+.hero>div{padding-block:48px 64px;align-self:center;position:relative}
+.hero p{margin-top:20px;font-size:19px;max-width:42ch;color:#d9d4d3}
+#wires{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 42%,#000 58%);mask:linear-gradient(90deg,transparent 42%,#000 58%)}
+#wires path{fill:none;stroke:#4d1115;stroke-width:3}
+#wires .p{stroke:var(--hot);stroke-width:4;stroke-linecap:round;stroke-dasharray:70 930;animation:run 5s linear infinite}
+#wires circle{fill:var(--bg);stroke:#8d1820;stroke-width:4}
+@keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.me{position:relative;margin-right:-2vw;align-self:end}
+@keyframes lamp-on{0%{filter:brightness(.12)}18%{filter:brightness(.8)}26%{filter:brightness(.25)}60%,100%{filter:none}}
+.me img{position:relative;width:100%;max-width:580px;margin:auto;animation:lamp-on 1.3s both;-webkit-mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+.lights{display:inline-flex;gap:10px;padding:10px 12px;background:#1c1c1f;border-radius:8px;margin-bottom:28px}
+.lights i{width:26px;height:26px;border-radius:50%;background:#3a1012;animation:lamp 7s infinite;animation-delay:calc(var(--n)*.45s)}
+@keyframes lamp{0%{background:#3a1012;box-shadow:none}2%,42%{background:#ff2430;box-shadow:0 0 16px #ff2430aa}46%,100%{background:#3a1012;box-shadow:none}}
+.both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:26px;max-width:600px}.both div{border-top:5px solid var(--red);padding-top:12px}.both dt{font-weight:800;font-stretch:115%;font-size:22px}.both dd{margin-top:4px;font-size:16px;color:#d9d4d3}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.links a{padding:12px 22px;border:2px solid var(--ink);text-decoration:none;font-weight:700;background:linear-gradient(var(--ink) 0 0) no-repeat 0/0 100%;transition:background-size .3s,color .3s;overflow-wrap:anywhere}
+.links a:hover{background-size:100% 100%;color:#0a0a0b}
+.links a:first-child{background-color:#d10f1b;border-color:#d10f1b}
+
+#car,#lead{background:#d10f1b;overflow:hidden;position:relative;--soft:#fff}
+#car .soft{color:#fff}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 5vw;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+.spin{position:relative;touch-action:pan-y;cursor:grab;user-select:none;max-width:1100px;margin-inline:auto}
+.spin:active{cursor:grabbing}.spin img{position:relative;width:100%;height:auto}
+.live{position:absolute;opacity:0;transition:opacity .7s;pointer-events:none}.live.in{opacity:1}.spin img,.stage img{transition:opacity .7s}.spin img.out,.stage img.out{opacity:0}
+.shot{position:relative;height:100%}
+.floor{position:absolute;left:12%;right:12%;bottom:7%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000)}
+.carbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:8px 0 48px}.carbar p{font-size:15px;flex:1 1 300px}
+.carbar button{min-height:46px;padding:0 20px;border:0;background:#0a0a0b;color:#fff;font-weight:700}.carbar button:hover{background:#2a2a2d}
+#pack{padding-block:0;height:340vh;position:relative}
+.stage{position:sticky;top:54px;height:calc(100vh - 54px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:3vw;align-items:center;overflow:hidden}
+.stage img{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain}
+.stage h2{margin-bottom:14px}.parts{list-style:none;padding:0;margin-top:24px}
+.parts li{padding:9px 0 9px 20px;border-left:4px solid var(--line);color:var(--soft);transition:color .3s,border-color .3s}
+.parts li+li{margin:0}.parts .on{color:var(--ink);border-color:var(--red);font-weight:650}
+.flow5{list-style:none;padding:0;margin:0 0 clamp(36px,5vw,60px);display:flex;gap:clamp(26px,4vw,56px)}
+.flow5 li{position:relative;flex:1;margin:0;padding:18px 12px;background:#0a0a0b;font-weight:750;font-stretch:108%;text-align:center;display:grid;place-items:center;min-height:84px;line-height:1.2}
+.flow5 li+li::before{content:"";position:absolute;right:100%;top:calc(50% - 3px);width:clamp(26px,4vw,56px);height:6px;background:radial-gradient(circle,#fff 3px,#0000 3.4px) 0 0/14px 6px repeat-x;animation:amps .7s linear infinite}
+@keyframes amps{to{background-position:14px 0}}
+#research{border-block:6px solid var(--red)}.rt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 5vw;align-items:end;margin-bottom:clamp(24px,3vw,42px)}.rt .big{font-size:21px;line-height:1.45;margin-top:18px}#research>.soft{margin-top:18px;font-size:15px}
+.sr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.sr svg{width:100%;height:auto;display:block}.sr text{fill:#d9d4d3;font:600 15px Archivo,sans-serif}.sr .c{text-anchor:middle}.sr .e{text-anchor:end}
+.circ,.lay6{background:var(--up);padding:14px}
+.circ path,.circ circle,.circ rect{fill:none;stroke:#8a8283;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.circ .w path{stroke:var(--v)}.circ .dot{fill:#fff;stroke:none}.circ .ch{stroke:color-mix(in srgb,#ff4d55 calc(var(--on,0)*100%),#4a4344);stroke-width:8;stroke-linecap:butt}
+.circ .pre.on rect{fill:#fff;stroke:#fff}.circ .sa path{fill:#0a0a0b}.circ .sa.on path{fill:#fff;stroke:#fff}.sr .sat.on{fill:#0a0a0b}.sr .q{font-size:17px;font-weight:800;fill:#fff}.sr .out{font-size:17px;font-weight:800;fill:#ff4d55}
+.sr .cur{fill:none;stroke:#ff2b36;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 19;filter:none}.lay6 .cur{stroke:#fff;stroke-width:10}
+.well{fill:#ffffff0a;stroke:#8a8283;stroke-width:2;stroke-dasharray:7 7}.nd rect,.nd1{fill:#2f8f4e}.pd rect,.pd1{fill:#b9772b}.po rect,.po1{fill:#e3121f}.mt path{fill:none;stroke:#4d8df0;stroke-width:26;stroke-linejoin:round}.mt1{fill:#4d8df0}.ct rect{fill:#0a0a0b;stroke:var(--v);stroke-width:3}.ct path{stroke:var(--v);stroke-width:2.5}.sr .key text{font-size:13px;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:44px}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{font-size:clamp(38px,6vw,76px);font-weight:850;font-stretch:125%;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums dt{margin-top:6px;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}.cols p{margin-top:8px;font-size:16px}
+
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}.all{display:grid;place-items:center;aspect-ratio:1;border:2px solid var(--line)}.all button{min-height:50px;padding:0 20px;border:0;background:#d10f1b;font-weight:700}.all button:hover{background:#f01f2c}
+.rail button[data-i]{padding:0;border:0;background:none;text-align:left;display:flex;flex-direction:column}
+.pic{position:relative;display:block;width:100%;aspect-ratio:1;background:var(--up);overflow:hidden}
+.pic::before{content:"";position:absolute;inset:auto 0 0;height:100%;background:var(--red);transform:scaleY(.03);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pic img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:grayscale(1) brightness(.62) contrast(1.1);transition:filter .7s,transform .45s}
+.rail .lit .pic::before{transform:none}.rail .lit img{filter:none}
+.rail button:hover img,.rail button:focus-visible img{transform:rotate(-3deg) scale(1.05)}
+.rail b{font-weight:750;font-stretch:112%;font-size:20px;margin:14px 0 2px}.rail button[data-i]>span:last-child{color:var(--soft);font-size:16px}
+dialog button{min-height:46px;padding:0 20px;border:2px solid var(--line);background:none;font-weight:700}
+dialog{border:0;padding:20px;background:#d10f1b;color:#fff;max-width:min(94vw,1100px);max-height:94vh;overflow:auto}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{transform:scale(.85)}}
+dialog::backdrop{background:#000c}dialog img{max-height:74vh;margin:auto}
+dialog form{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px;font-weight:750}
+dialog button{background:#0a0a0b;border-color:#0a0a0b}
+
+#projects{border-top:6px solid var(--red)}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article{background:var(--up);display:flex;flex-direction:column}
+article[hidden]{display:none}
+article.in{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*45ms)}
+@keyframes rise{from{transform:translateY(34px);opacity:.2}}
+.art{aspect-ratio:16/9;background:#1d1d20;overflow:hidden;position:relative;transition:background .35s}
+.art:has(img){background:#d10f1b;--k:#0a0a0b}
+.art svg{width:100%;height:100%;display:block;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .f{fill:#fff;stroke:none}.art .k{stroke:var(--k,#ff4d55)}.art .d{opacity:.45}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}article:hover .art img{transform:scale(1.05)}
+.flow{stroke-dasharray:10 12;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-22}}
+.draw{stroke-dasharray:1;animation:draw 4.5s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+.blink{animation:blink 1.8s steps(1) infinite}@keyframes blink{50%{opacity:.15}}
+.bob{animation:bob 2.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(16px)}}
+.vent{animation:vent 3s ease-in-out infinite alternate;transform-origin:200px 60px}@keyframes vent{to{transform:rotate(-24deg)}}
+.txt{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.txt .soft{font-size:15px}.txt p{font-size:16px}.txt .t{margin-top:auto;padding-top:8px;font-size:14px;color:var(--soft)}
+.txt em{font-style:normal;font-weight:700;color:var(--hot)}
+
+#crew{position:relative;overflow:hidden;aspect-ratio:1280/650;background:#1a0507}#crew{cursor:pointer}#crew .lay,#crew img{position:absolute;inset:0;width:100%;height:100%}#crew .lay{will-change:transform}#crew img{object-fit:cover}#crew .col{opacity:0;transition:opacity .9s ease}#crew.lit .col{opacity:1}#crewbtn{margin-top:18px;min-height:46px;padding:0 20px;border:2px solid var(--line);background:none;font-weight:700}#crewbtn:hover{border-color:var(--ink)}#crew.lit .sheen{display:none}#crew .front{transform-origin:50% 62%}
+.sheen{position:absolute;inset:-20% auto -20% -40%;width:30%;background:linear-gradient(90deg,#ff2a3a00,#ff2a3a40,#ff2a3a00);transform:skewX(-16deg);animation:sheen 7s 1s ease-in-out infinite}@keyframes sheen{0%{left:-45%}38%,100%{left:125%}}
+#vp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4vw;align-items:center;padding-block:0;overflow:hidden}
+.vpt{padding-block:56px;position:relative;z-index:2}.vpt>p{margin:18px 0 26px}
+.hall{height:clamp(480px,86vh,760px);perspective:1050px;perspective-origin:50% 46%;margin-right:calc((min(100vw,1240px) - 100vw)/2 - 5vw);position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.rig,.rig>*{position:absolute;transform-style:preserve-3d;will-change:transform}.rig{inset:0}
+.wall{left:-60%;width:220%;top:-45%;height:165%;background:linear-gradient(180deg,#0a0a0b,#0a0a0b00 45%),repeating-linear-gradient(90deg,#0000 0 236px,#0a0204 236px 240px),repeating-linear-gradient(180deg,#0000 0 176px,#0a0204 176px 180px),radial-gradient(60% 60% at 52% 62%,#8d1019,#2a070b 70%,#120406)}
+.deck{left:-60%;width:220%;height:900px;bottom:-450px;background:radial-gradient(34% 42% at 50% 52%,#f3d9d2 0,#a5222a 34%,#2a070b 68%,#0a0a0b)}
+.scr{left:9%;top:13%;width:41%;aspect-ratio:16/10;background:linear-gradient(135deg,#ffd23f,#ff9a1f 55%,#ff6a13);color:#4a0410;border:6px solid #ffe9a8;box-shadow:0 0 60px #ff9a1f88;justify-items:center;display:grid;place-content:center;text-align:center;transform-origin:0 50%;line-height:1.1}
+.scr b{font-size:clamp(17px,2.1vw,30px);font-weight:850;font-stretch:120%}.scr span{color:#7a0714;font-weight:750;margin-top:4px}.scr svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff6d8;stroke-width:3;stroke-dasharray:14 11;animation:dash2 2.6s linear infinite}@keyframes dash2{to{stroke-dashoffset:-50}}.scr .bolt{height:clamp(26px,3.6vw,50px);fill:#b00c1a;margin-bottom:8px}.scr b,.scr span,.bolt{position:relative}
+.beam{top:-24%;width:46%;height:125%;transform-origin:50% 0;background:linear-gradient(180deg,#fff6,#fff1 55%,#fff0 88%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:0}
+.spk{height:88%;width:auto;max-width:none;bottom:-3%;left:33%}
+.crowd{left:-25%;width:150%;bottom:-9%;height:30%}.crowd svg{width:100%;height:100%;display:block}
+#lifts{border-top:6px solid var(--red)}#lifts h2{margin-bottom:clamp(24px,4vw,44px)}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 22px}
+.shots figure{grid-column:span 7;display:flex;flex-direction:column}.shots .s-yukta,.shots .s-recruit{grid-column:span 5}
+.shots div{overflow:hidden;height:clamp(230px,31vw,400px)}.shots img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.shots figure:hover img{transform:scale(1.05)}
+.shots .s-yukta img{object-position:50% 22%}.shots .s-recruit img{object-position:62% 50%}.shots .s-quiz img{object-position:100% 50%}
+.shots figcaption{padding-top:12px;font-size:16px;color:var(--soft)}.shots b{display:block;color:var(--ink);font-weight:750;font-stretch:110%;font-size:20px}
+#about{border-top:6px solid var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:52px 6vw}
+.two{align-items:start;grid-template-rows:auto 1fr}.tall{grid-column:2;grid-row:1/3}.two h2{font-size:clamp(26px,3vw,34px);margin-bottom:22px}
+.rows>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 16px;padding-block:12px;border-top:1px solid var(--line)}
+.rows dt{color:var(--soft);font-size:15px;padding-top:2px}
+.plain{list-style:none;padding:0}.plain li{padding-block:12px;border-top:1px solid var(--line)}
+footer{background:#d10f1b;padding-block:clamp(48px,7vw,96px)}footer p{margin-top:16px;font-size:18px}
+footer .links a:first-child{background-color:#0a0a0b;border-color:#0a0a0b}
+
+@supports(animation-timeline:view()){.shots div{animation:open3 linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes open3{from{transform:perspective(900px) rotateX(16deg) translateY(50px) scale(.94)}}.up{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes in{from{transform:translateY(46px)}}}
+.still *,.still *::before{animation-play-state:paused!important}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.tall{grid-area:auto}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;top:96px;height:calc(100svh - 96px);padding-top:18px}.stage .shot{margin-inline:-9%}.stage img{max-height:none}.parts{margin-top:8px;min-height:3.4em}.parts li{display:none}.parts .now{display:block}.stage h2{margin-bottom:6px}}
+@media(max-width:1180px){nav .wide{display:none}}
+@media(max-width:900px){.spk{left:26%;height:82%}.scr{left:4%;top:9%;width:46%}#vp{grid-template-columns:minmax(0,1fr);gap:0}.vpt{padding-bottom:0}.hall{margin-inline:-5vw;height:min(500px,74vh);-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}}
+@media(max-width:900px){.sr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sr text{font-size:19px}.sr .q,.sr .out{font-size:22px}.sr .key text{font-size:15px}.circ,.lay6{padding:6px}}
+@media(max-width:900px){#list,.rt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.flow5{flex-direction:column;gap:28px}.flow5 li{min-height:0}.flow5 li+li::before{right:auto;left:calc(50% - 3px);top:-28px;width:6px;height:28px;background:radial-gradient(circle,#fff 3px,#0000 3.4px) 0 0/6px 14px repeat-y;animation-name:ampsv}@keyframes ampsv{to{background-position:0 14px}}}
+@media(max-width:900px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+.rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.rail b{font-size:17px;line-height:1.25}.all button{padding:0 12px}
+.shots .s-spotlight,.shots .s-yukta,.shots .s-recruit,.shots .s-quiz{grid-column:1/-1}.shots div{height:62vw}
+nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-block:6px}nav a{padding:7px 0 11px;font-size:14px}nav a:first-child{flex:1;font-size:18px}#pause{order:0}nav a:nth-of-type(2){margin-left:0}
+.brk{display:block;flex-basis:100%;height:0}#wires{-webkit-mask:linear-gradient(transparent 55%,#000 66%);mask:linear-gradient(transparent 55%,#000 66%)}html{scroll-padding-top:110px}
+.hero,.head,#list,.cols{grid-template-columns:minmax(0,1fr)}.hero>div{padding-block:32px 0}.me{max-width:340px;margin-inline:auto}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rows>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#pause{display:none}}
+</style></head><body>
+
+<nav><a href="#top">Adithyaa J</a><button id="pause" type="button" aria-pressed="false">Pause motion</button><span class="brk"></span><a href="#vp" class="wide">Leader</a><a href="#lead" class="wide">Powertrain</a><a href="#team" class="wide">Team</a><a href="#car">Car</a><a href="#pack">Battery</a><a href="#projects">Projects</a><a href="#research" class="wide">Research</a><a href="#boards">Boards</a><a href="#about">About</a><a href="#contact">Contact</a><span id="bar"></span></nav>
+
+<div class="hero" id="top">
+<svg id="wires" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div><span class="lights" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></span>
+<h1>Electrical and Electronics Engineer for electric vehicles</h1>
+<p>I'm Adithyaa J, a B.E. student at PSG Institute of Technology and Applied Research and Powertrain and Electrical Lead of a Formula Bharat race team.</p>
+<dl class="both"><div><dt>Electrical</dt><dd>84 V battery pack, EV charger control, power supply and fuse sizing</dd></div><div><dt>Electronics</dt><dd>KiCad circuit boards, safety logic, sensors and CAN, Verilog and FPGA design</dd></div></dl>
+<div class="links"><a href="#projects">See my projects</a><a href="https://www.linkedin.com/in/adithyaa-jaganathan5504/">LinkedIn</a></div></div>
+<figure class="me"><img src="img/adithyaa-studio.webp" alt="Portrait of Adithyaa J in a dark shirt, lit by a red lamp"></figure>
+</div>
+
+<section id="vp"><div class="vpt"><h2>Vice President, EEE Association</h2>
+<p>I help lead the student association of the Electrical and Electronics Engineering department: its technical events, symposia and academic workshops.</p>
+<dl class="rows"><div><dt>Jun 2026 to now</dt><dd><b>Vice President</b></dd></div><div><dt>Oct 2026</dt><dd><b>Event Head,</b> Industry-Academia Conclave, for the department</dd></div><div><dt>Jun 2025 to Jun 2026</dt><dd><b>Executive Member,</b> running quizzes, onboarding and academic events</dd></div></dl><p class="soft" style="font-size:14px;margin:18px 0 0">Real photo of me speaking; the stage around it is illustrated.</p></div>
+<div class="hall" id="hall"><div class="rig" id="rig">
+<div class="wall"></div><div class="deck"></div>
+<div class="scr" id="scr"><svg viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 36H70L96 62H140M320 30H262L236 56H210M0 156H34L58 182H132M320 160H290L268 182H196"/></svg><svg class="bolt" viewBox="0 0 40 56" aria-hidden="true"><path d="M24 0L2 32H17L12 56L38 21H22Z"/></svg><b>EEE Association</b><span>PSG iTech</span></div>
+<i class="beam"></i><i class="beam"></i><i class="beam"></i>
+<img class="spk" id="spk" src="img/podium.webp" width="780" height="1190" loading="lazy" alt="Adithyaa J speaking into a microphone at a podium, in a white shirt">
+<div class="crowd" id="crowd1"></div><div class="crowd" id="crowd2"></div></div></div></section>
+
+<section id="lead">
+<div class="head"><h2>Powertrain and Electrical Lead, Velocita E-Racing</h2><p>I lead the electrical division and the vehicle's electronics architecture for our Formula Bharat car, from the battery to the wheels.</p></div>
+<ol class="flow5" aria-label="Power flow in the car"><li>84 V accumulator</li><li>Safety relays</li><li>Motor controller</li><li>Electric motor</li><li>Chain drive</li></ol>
+<dl class="nums">
+<div><dt>All India Rank, Formula Bharat</dt><dd data-to="18">18</dd></div>
+<div><dt>circuit boards designed in KiCad</dt><dd data-to="7">7</dd></div>
+<div><dt>volt lithium-ion pack, 20s14p</dt><dd data-to="84">84</dd></div>
+<div><dt>temperature channels monitored</dt><dd data-to="32">32</dd></div></dl>
+<div class="cols">
+<div class="up"><h3>Safety chain</h3><p>Designed, integrated and tested the chain that cuts high voltage on a fault: insulation and battery monitoring, pedal checks, warning lights and shutdown.</p></div>
+<div class="up"><h3>Isolated throttle</h3><p>Designed a UART throttle link through a digital isolator. Frames carry a CRC-8 check, the output is read back, and a fault forces zero throttle.</p></div>
+<div class="up"><h3>Battery and telemetry</h3><p>Integrated the battery management system and temperature monitoring over CAN. Designed a telemetry board that joins UART, SPI and analog sensor data.</p></div>
+<div class="up"><h3>Power and compliance</h3><p>Selected fuses, wiring and pre-charge and discharge circuits, sized the 12 V supply, and wrote the team's FMEA and Electrical System Forms.</p></div>
+</div></section>
+
+<section id="team"><div class="head"><h2>The team behind the car</h2><p>Velocita E-Racing, the student team I design and build with.</p></div>
+<figure id="crew"><span class="lay back"><img src="img/team-back.webp" width="2240" height="1138" loading="lazy" alt=""><img class="col" src="img/team-back-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><span class="lay front"><img src="img/team-front.webp" width="2240" height="1138" loading="lazy" alt="The Velocita E-Racing team in black and red team shirts, gathered around their race car on the track"><img class="col" src="img/team-front-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><i class="sheen"></i></figure><button type="button" id="crewbtn" aria-pressed="false">Show in colour</button></section>
+
+<section id="car">
+<div class="head"><h2>E18, our electric race car</h2><p>Turn it around, or take the bodywork off to see the frame, pedals, motor and electronics.</p></div>
+<figure class="spin" id="spin" tabindex="0" role="slider" aria-label="Rotate the car" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+<span class="floor"></span><img id="carimg" src="img/car/b00.webp" width="1200" height="640" draggable="false" alt="3D model of the E18 race car with black, white and red bodywork"></figure>
+<div class="carbar"><button type="button" id="body" aria-pressed="true">Take bodywork off</button><p>Drag the car to turn it. Frame and parts are the team's CAD; the bodywork and wheels are my concept.</p></div>
+</section>
+
+<section id="pack"><div class="stage"><div><h2>Inside the 84 V accumulator</h2><p class="soft">Scroll to take the pack apart. Scroll back to put it together.</p>
+<ul class="parts" id="parts"><li>Orange high-voltage cables link the stacks</li><li>Safety and temperature boards sit on a lift-out shelf</li><li>Contactors, fuse and battery management in the front bay</li><li>Fans along the side cool the cells</li><li>Four stacks in series, 20s14p in total</li><li>Metal case, with one stack opened to its cells</li></ul></div>
+<div class="shot"><img id="packimg" src="img/pack/x00.webp" width="1200" height="900" alt="3D model of the battery pack, which separates into cables, boards, fans, cell stacks and case as you scroll"></div></div></section>
+
+<section id="projects">
+<div class="head"><h2>Projects</h2></div>
+<div id="list"></div><p class="soft" style="margin-top:18px;font-size:15px">The charger and oil monitor pictures are 3D illustrations. The battery box is the project's CAD.</p></section>
+
+<section id="research"><div class="rt"><div><h2>Research: 6T SRAM stability</h2>
+<p class="big">A check that flags read-failure risk in memory cells which the standard design rule misses.</p></div>
+<dl class="rows"><div><dt>Status</dt><dd><b>Patent in progress</b></dd></div><div><dt>Role</dt><dd>Individual research, 2026 to now</dd></div><div><dt>Tools</dt><dd>Cadence Virtuoso, Spectre, OCEAN</dd></div></dl></div>
+<div class="sr" id="sram"><div class="circ"></div><div class="lay6"></div></div>
+<p class="soft">A standard SRAM cell in operation, as a circuit and as a chip layout. My method stays confidential until the patent is filed.</p></section>
+
+<section id="boards">
+<div class="head"><h2>Eleven circuit boards for the car</h2><p class="soft">Designed in KiCad for E18. Click a board to switch it on in colour, and click it again to see it larger.</p></div>
+<div class="rail" id="rail"></div></section>
+
+<section id="lifts"><h2>Leading and speaking</h2><div class="shots"><figure class="s-spotlight"><div><img src="img/ev-spotlight.webp" width="1600" height="888" loading="lazy" alt="A full seminar hall of students listening to the speaker at the front"></div><figcaption><b>Expert Spotlight with L&amp;T</b>Oct 2026. Hosted by the EEE department for third-year students.</figcaption></figure><figure class="s-yukta"><div><img src="img/ev-yukta.webp" width="1132" height="1200" loading="lazy" alt="Adithyaa J at a wooden podium in the team shirt, with a slide on the screen behind"></div><figcaption><b>Built Beyond CAD, Yukta Fest</b>Feb 2026. I explained how power flows through our race car.</figcaption></figure><figure class="s-recruit"><div><img src="img/ev-recruit.webp" width="1500" height="688" loading="lazy" alt="Adithyaa J standing and speaking to seated students, with a slide about battery management systems"></div><figcaption><b>Velocita recruitment drive</b>Feb 2026. I taught high-voltage and safety basics to more than 140 applicants.</figcaption></figure><figure class="s-quiz"><div><img src="img/ev-quiz.webp" width="1280" height="554" loading="lazy" alt="Adithyaa J standing at the side of a full classroom during the quiz"></div><figcaption><b>Technical quiz, EEE Association</b>Jan 2026. Run for the juniors in our department.</figcaption></figure></div></section>
+
+<section id="about"><div class="two">
+<div><h2>Education</h2><dl class="rows">
+<div><dt>2024 to 2028</dt><dd><b>B.E. Electrical and Electronics Engineering.</b> PSG Institute of Technology and Applied Research. CGPA 8.38 / 10.</dd></div>
+<div><dt>2024</dt><dd><b>Class XII, 93.60%.</b> Vidhya Vikas Matric Higher Secondary School.</dd></div>
+<div><dt>2022</dt><dd><b>Class X, 71.85%.</b> Literacy Mission Matric Higher Secondary School.</dd></div></dl></div>
+<div class="tall"><h2>Skills</h2><dl class="rows">
+<div><dt>Boards and circuits</dt><dd>KiCad, Altium Designer, EasyEDA, LTspice, NI Multisim, Ansys Fluent</dd></div>
+<div><dt>Programming, HDL</dt><dd>Verilog HDL, C++ (basic)</dd></div>
+<div><dt>Hardware</dt><dd>Xilinx Zynq-7000 FPGA, Arduino, ESP32</dd></div>
+<div><dt>Interfaces</dt><dd>UART, SPI, I²C, CAN</dd></div>
+<div><dt>Analysis and CAD</dt><dd>MATLAB, Simulink, FreeCAD (basic), SolidWorks (basic)</dd></div>
+<div><dt>Domain</dt><dd>Battery management, FMEA, ESF, ASES</dd></div></dl></div>
+<div><h2>Recognition</h2><ul class="plain">
+<li>Best Outgoing Student of the Year, 2024–2025</li>
+<li>Finalist, National Level Project Competition, College of Engineering Thalassery</li>
+<li>Third Prize, Industrial Conclave 2025, for NOVATRIX, a smart cooling vest</li>
+<li>Second Prize, Project Expo, for the transformer oil monitor</li></ul></div>
+</div></section>
+
+<footer id="contact"><h2>Hiring for EV, power or electronics work?</h2><p>I'm looking for internships and would be glad to talk through any of these projects. I live in Tirupur, Tamil Nadu, and speak Tamil, English and basic Hindi.</p>
+<div class="links"><a href="mailto:adithyaajaganathan@gmail.com">adithyaajaganathan@gmail.com</a><a href="https://www.linkedin.com/in/adithyaa-jaganathan5504/">LinkedIn</a></div></footer>
+
+<dialog id="big" aria-labelledby="bigname"><form method="dialog"><span id="bigname"></span><button>Close</button></form><img id="bigimg" alt=""></dialog>
+<script src="3d/view.js"></script>
+<script src="3d/sram.js"></script>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wires=["M-20 90H420L520 190H820L900 270H1300","M-20 640H300L400 540H700L840 400H1300","M560 -20V60L700 200V330L620 410V740","M-20 380H120L200 460H520L600 540H1300","M1080 -20V120L980 220V520L1060 600V740"];
+$('wires').innerHTML=wires.map((d,i)=>`<path d="${d}"/><path class="p" pathLength="1000" d="${d}" style="animation-delay:${-i*1.3}s;animation-duration:${4+i*.7}s"/>`).join('')+[[520,190],[400,540],[700,200],[200,460],[980,220]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('');
+
+const boards=[
+["master","Master safety board","Latches insulation and battery faults, with an isolation gap between high and low voltage."],
+["tsal","Warning-light checker","Checks the tractive-system light signals and sets the 2 to 5 Hz flash."],
+["charging","Charging shutdown","Relays that stop charging when a fault is reported."],
+["sensor","Temperature sensor board","Brings 32 temperature channels together."],
+["temp","Accumulator temperature board","Links the temperature readings to the car, with isolated voltage sensing."],
+["throttle","Throttle interface","Isolated link between the pedal electronics and the motor controller."],
+["shutdown","Vehicle shutdown","Battery, insulation and pedal relays that open the shutdown circuit."],
+["tsalred","Red warning-light detection","Senses high voltage across an isolated gap, and checks the fault signals."],
+["cockpit","Cockpit indicator","Checks the fault signals and drives the driver's warning lights."],
+["tsac","Accumulator indicator","Lights up when high voltage is present at the battery container."],
+["telemetry","Telemetry board","Gathers UART, SPI and sensor data, and logs it to an SD card."]];
+const rail=$('rail'),big=$('big');
+rail.innerHTML=boards.map(([f,n,t],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="pic"><img src="img/${f}.webp" alt=""></span><b>${n}</b><span>${t}</span></button>`).join('')+'<div class="all"><button type="button" id="allon">Light up all boards</button></div>';
+rail.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;if(!b.classList.contains('lit')){b.classList.add('lit');b.setAttribute('aria-pressed',true);return}const [f,n]=boards[b.dataset.i];$('bigname').textContent=n;$('bigimg').src=`img/${f}.webp`;$('bigimg').alt=n+', 3D render';big.showModal()});
+big.addEventListener('click',e=>{if(e.target===big)big.close()});
+$('allon').onclick=e=>{const all=[...rail.querySelectorAll('[data-i]')],on=all.some(b=>!b.classList.contains('lit'));all.forEach((b,i)=>setTimeout(()=>{b.classList.toggle('lit',on);b.setAttribute('aria-pressed',on)},calm?0:i*90));e.target.textContent=on?'Switch all off':'Light up all boards'};
+
+const svg=s=>`<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;
+const wave=(y,a,f,x0=20,x1=380,env=()=>1)=>{let d='';for(let x=x0;x<=x1;x+=3)d+=(d?'L':'M')+x+' '+(y+a*env((x-x0)/(x1-x0))*Math.sin((x-x0)*f)).toFixed(1);return d};
+const cells=(c,r,x,y,s)=>Array.from({length:c*r},(_,i)=>`<rect x="${x+i%c*s}" y="${y+(i/c|0)*s}" width="${s-6}" height="${s-6}" ${i*7%5==0?`class="f blink" style="animation-delay:${-(i%9)*.2}s"`:''}/>`).join('');
+const P=[
+["Power","AI-tuned DC link for a two-way EV charger","TECHgium 2026, L&T Technology Services, team project","Simulated","Holds an 800 V bus steady through a 60 kW load jump. I built the safety layer: it keeps the AI's settings in a stable range and hands over smoothly if the AI misbehaves. In a 20 s test, error was 37% lower than a manually tuned controller.","MATLAB, Simulink",'<img src="img/p-charger.webp" alt="3D illustration of an EV charger with an 800 V DC screen, cable and plug">'],
+["Power","Smart battery management system","Team lead, Jan to Aug 2026","Built","Identifies six battery states and flags faults, checked on logged data from a 16-cell lithium-ion pack. I wrote a tool that turns the trained XGBoost model into Verilog, then synthesized and routed it for a Zynq-7000 FPGA. A live dashboard shows alerts over Bluetooth.","Verilog, Python, Vivado, Vitis HLS, Flask",'<img src="img/p-bms.webp" alt="CAD render of the open battery box with blue cells and orange connectors">'],
+["Power","IoT transformer oil monitor","Team of four, 2024. Second Prize, Project Expo","Built","A colour sensor spots darkening as the oil ages, and an LM35 tracks temperature, with Wi-Fi alerts at the limits. We measured viscosity from 25 to 100 °C and fitted it to the Arrhenius equation: ln μ = 2254/T − 9.56.","ESP32, colour sensor, LM35, LCD",'<img src="img/p-oil.webp" alt="3D illustration of the oil monitor with clear, amber and dark oil samples">']];
+$('list').innerHTML=P.map(([c,n,m,s,t,k,a])=>`<article data-c="${c}"><div class="art">${a}</div><div class="txt"><h3>${n}</h3><p class="soft"><em>${s}.</em> ${m.replace('&','&amp;')}</p><p>${t}</p><p class="t">${k}</p></div></article>`).join('');
+
+// team photo in depth: the people and the track are separate layers. The front layer is always a little larger than its gap behind, so no edge shows.
+{const c=$('crew'),bk=c.querySelector('.back'),fr=c.querySelector('.front');let v=0,x=0,y=0,px=0,py=0,clock=0,live=0,last=0;
+const flip=()=>{const on=c.classList.toggle('lit'),b=$('crewbtn');b.textContent=on?'Show in black and red':'Show in colour';b.setAttribute('aria-pressed',on)};c.addEventListener('click',flip);$('crewbtn').onclick=flip;
+c.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const q=c.getBoundingClientRect();px=(e.clientX-q.left)/q.width*2-1;py=(e.clientY-q.top)/q.height*2-1});c.addEventListener('pointerleave',()=>{px=py=0});
+const f=t=>{if(!live)return;requestAnimationFrame(f);const dt=Math.min(.05,(t-last)/1000||.016);last=t;const off=calm||document.body.classList.contains('still'),q=c.getBoundingClientRect(),g=calm?1:Math.max(0,Math.min(1,(innerHeight-q.top)/(innerHeight*.75))),k=1-Math.exp(-3.4*dt);if(!off)clock+=dt;v=calm?1:v+(g-v)*k;x+=((off?0:px*.55+Math.sin(clock*.5)*.45)-x)*k;y+=((off?0:py*.4+Math.sin(clock*.37)*.3)-y)*k;const e=1-v*v*(3-2*v),b=1.05+e*.16+.012*Math.sin(clock*.3);
+bk.style.transform=`translate3d(${(-x*.35).toFixed(3)}%,${(-y*.3).toFixed(3)}%,0) scale(${b})`;fr.style.transform=`translate3d(${(x*.35).toFixed(3)}%,${(y*.25).toFixed(3)}%,0) scale(${b*(1.016+e*.012)})`};
+new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!live){live=1;last=performance.now();requestAnimationFrame(f)}else if(!n)live=0},{rootMargin:'120px'}).observe(c)}
+// 3D stage: layers sit at real depths; scroll opens the scene and the pointer turns it. Values ease every frame.
+{const hall=$('hall'),rig=$('rig'),scr=$('scr'),spk=$('spk'),beams=[...rig.querySelectorAll('.beam')],wall=rig.querySelector('.wall'),deck=rig.querySelector('.deck'),c1=$('crowd1'),c2=$('crowd2');
+const heads=(n,seed,fill)=>{let d='';for(let i=0;i<n;i++){const x=(i+.5)*1200/n+Math.sin(i*seed)*16,r=23+Math.sin(i*seed*2.3)*3,y=72+Math.sin(i*seed*1.7)*13;d+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.22}"/><path d="M${x-54} 260V${y+72}Q${x-50} ${y+38} ${x-15} ${y+30}H${x+15}Q${x+50} ${y+38} ${x+54} ${y+72}V260Z"/>`}return `<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="${fill}">${d}</g></svg>`};
+c1.innerHTML=heads(11,1.9,'#1b0709');c2.innerHTML=heads(8,2.7,'#070506');
+let px=0,py=0,x=0,y=0,o=0,clock=0,last=0,live=0;const lerp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),ez=(t,a,b)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
+$('vp').addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});$('vp').addEventListener('pointerleave',()=>{px=py=0});
+const pose=t=>{if(!live)return;requestAnimationFrame(pose);const dt=Math.min(.05,(t-last)/1000||.016);last=t;const off=calm||document.body.classList.contains('still'),q=hall.getBoundingClientRect(),g=calm?1:Math.max(0,Math.min(1,(innerHeight*.98-q.top)/(innerHeight*.8))),mid=(q.top+q.height/2)/innerHeight-.5;
+if(!off)clock+=dt;o=calm?1:lerp(o,g,3.6,dt);x=lerp(x,off?0:px*7+Math.sin(clock*.4)*2.6,4,dt);y=lerp(y,off?0:-py*2.6+mid*7,4,dt);const u=hall.offsetWidth/760,a=ez(o,.1,.75),b=ez(o,.3,.9),c=ez(o,.45,1);
+rig.style.transform=`translateZ(${-240*(1-a)}px) rotateX(${y}deg) rotateY(${x+(1-a)*-22}deg)`;
+wall.style.transform=`translateZ(${-430*u}px)`;deck.style.transform=`translateZ(${-60*u}px) rotateX(90deg)`;
+scr.style.transform=`translateZ(${-250*u}px) rotateY(${13+96*(1-b)}deg)`;
+spk.style.transform=`translate3d(0,${(1-a)*34}%,${20*u}px)`;
+c1.style.transform=`translate3d(0,${(1-b)*60}%,${150*u}px)`;c2.style.transform=`translate3d(0,${-6+(1-c)*80}%,${240*u}px)`;
+beams.forEach((e,i)=>{e.style.left=[-4,24,52][i]+'%';e.style.opacity=(.85*ez(o,.35+i*.13,.6+i*.13)).toFixed(3);e.style.transform=`translateZ(${[-190,-70,-150][i]*u}px) rotate(${[-13,1,14][i]+Math.sin(clock*.55+i*2.1)*5}deg)`});window.__vp=()=>[o,x]};
+const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!live){live=1;last=performance.now();requestAnimationFrame(pose)}else if(!v)live=0},{rootMargin:'120px'});io.observe(hall)}
+$('pause').onclick=e=>{const on=document.body.classList.toggle('still');e.target.textContent=on?'Play motion':'Pause motion';e.target.setAttribute('aria-pressed',on)};
+const pad=i=>String(i).padStart(2,'0'),N=60,seqs={b:[],n:[],x:[]};
+// frames load after the page is readable; the nearest loaded frame is shown until then
+const load=(k,dir)=>{if(seqs[k].started)return;seqs[k].started=1;for(const st of [8,4,2,1])for(let i=0;i<N;i+=st)if(!seqs[k][i]){const m=seqs[k][i]=new Image();m.decoding='async';if(k=='x')m.onload=()=>drawPack();m.src=`img/${dir}/${k}${pad(i)}.webp`}};
+const near=(k,i,wrap)=>{for(let d=0;d<N/2;d++)for(const j of [i+d,i-d]){const q=wrap?(j+N)%N:j,m=seqs[k][q];if(m&&m.complete&&m.naturalWidth)return m.src}};
+const show=(el,src)=>{if(src&&el.src!==src)el.src=src};
+const spin=$('spin'),carimg=$('carimg');let ang=0,vel=0,held=0,lastX=0,seen=0,suit='b',lastT=0;
+const drawCar=()=>{const i=((Math.round(ang)%N)+N)%N;show(carimg,near(suit,i,1));spin.setAttribute('aria-valuenow',i*6)};
+const flatCar=()=>{const loop=t=>{const dt=Math.min(50,t-lastT||16);lastT=t;if(seen){if(!held){ang+=vel*dt/16;vel*=.94;if(!calm&&!document.body.classList.contains('still')&&Math.abs(vel)<.05)ang+=dt*.0072}drawCar()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+spin.addEventListener('pointerdown',e=>{held=1;lastX=e.clientX;vel=0;spin.setPointerCapture(e.pointerId)});
+spin.addEventListener('pointermove',e=>{if(!held)return;const d=(e.clientX-lastX)*.09;lastX=e.clientX;ang+=d;vel=d});
+for(const x of ['pointerup','pointercancel'])spin.addEventListener(x,()=>held=0);
+spin.addEventListener('keydown',e=>{const d={ArrowLeft:-2,ArrowRight:2}[e.key];if(d){e.preventDefault();ang+=d}});
+$('body').onclick=e=>{const on=suit=='n';suit=on?'b':'n';load('n','car');e.target.textContent=on?'Take bodywork off':'Put bodywork on';e.target.setAttribute('aria-pressed',on)};
+load('b','car');seen=1};
+const pack=$('pack'),packimg=$('packimg'),steps=[...$('parts').children],when=[.02,.16,.32,.46,.60,.78];
+let flat=0;const go=(el,f,plain)=>{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();f().catch(e=>{console.warn('3D fallback',e);plain()})}},{rootMargin:'1400px'});o.observe(el)};
+go(spin,window.live3d?live3d.car:async()=>{throw 0},flatCar);go(pack,window.live3d?live3d.pack:async()=>{throw 0},()=>{flat=1;load('x','pack');drawPack()});
+const drawPack=()=>{const q=pack.getBoundingClientRect(),t=Math.min(1,Math.max(0,-q.top/(q.height-innerHeight))),f=Math.min(1,Math.max(0,(t-.04)/.86));show(packimg,near('x',Math.round(f*(N-1)),0));let k=0;when.forEach((w,i)=>{if(f>=w)k=i;steps[i].classList.toggle('on',f>=w)});steps.forEach((l,i)=>l.classList.toggle('now',i==k))};
+let tick=0;
+const onScroll=()=>{tick=0;const h=document.documentElement;$('bar').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;
+if(flat)drawPack()};
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+if(!calm){const io=new IntersectionObserver(es=>{for(const {isIntersecting,target:t} of es)if(isIntersecting){io.unobserve(t);const to=+t.dataset.to,s=performance.now(),f=n=>{const p=Math.min(1,(n-s)/1100);t.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.6});document.querySelectorAll('[data-to]').forEach(e=>io.observe(e))}
+}</script></body></html>
