@@ -204,7 +204,7 @@ nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-block:6px}nav
 </div></section>
 
 <section id="team"><div class="head"><h2>The team behind the car</h2><p>Velocita E-Racing, the student team I design and build with.</p></div>
-<figure id="crew"><span class="lay back"><img src="img/team-back.webp" width="2240" height="1138" loading="lazy" alt=""><img class="col" src="img/team-back-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><span class="lay front"><img src="img/team-front.webp" width="2240" height="1138" loading="lazy" alt="The Velocita E-Racing team in black and red team shirts, gathered around their race car on the track"><img class="col" src="img/team-front-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><i class="sheen"></i></figure><button type="button" id="crewbtn" aria-pressed="false">Show in colour</button></section>
+<figure id="crew"><span class="lay back"><img src="img/team-back.webp" width="2240" height="1138" loading="lazy" alt=""><img class="col" data-src="img/team-back-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><span class="lay front"><img src="img/team-front.webp" width="2240" height="1138" loading="lazy" alt="The Velocita E-Racing team in black and red team shirts, gathered around their race car on the track"><img class="col" data-src="img/team-front-colour.webp" width="2240" height="1138" loading="lazy" alt=""></span><i class="sheen"></i></figure><button type="button" id="crewbtn" aria-pressed="false">Show in colour</button></section>
 
 <section id="car">
 <div class="head"><h2>E18, our electric race car</h2><p>Turn it around, or take the bodywork off to see the frame, pedals, motor and electronics.</p></div>
@@ -292,7 +292,9 @@ $('list').innerHTML=P.map(([c,n,m,s,t,k,a])=>`<article data-c="${c}"><div class=
 
 // team photo in depth: the people and the track are separate layers. The front layer is always a little larger than its gap behind, so no edge shows.
 {const c=$('crew'),bk=c.querySelector('.back'),fr=c.querySelector('.front');let v=0,x=0,y=0,px=0,py=0,clock=0,live=0,last=0;
-const flip=()=>{const on=c.classList.toggle('lit'),b=$('crewbtn');b.textContent=on?'Show in black and red':'Show in colour';b.setAttribute('aria-pressed',on)};c.addEventListener('click',flip);$('crewbtn').onclick=flip;
+// the colour layers are fetched only when someone reaches for them
+const colour=()=>Promise.all([...c.querySelectorAll('.col')].map(m=>{if(m.dataset.src){m.loading='eager';m.src=m.dataset.src;delete m.dataset.src}return m.decode().catch(()=>{})}));for(const x of [c,$('crewbtn')])x.addEventListener('pointerenter',colour,{once:true});
+const flip=async()=>{await colour();const on=c.classList.toggle('lit'),b=$('crewbtn');b.textContent=on?'Show in black and red':'Show in colour';b.setAttribute('aria-pressed',on)};c.addEventListener('click',flip);$('crewbtn').onclick=flip;
 c.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const q=c.getBoundingClientRect();px=(e.clientX-q.left)/q.width*2-1;py=(e.clientY-q.top)/q.height*2-1});c.addEventListener('pointerleave',()=>{px=py=0});
 const f=t=>{if(!live)return;requestAnimationFrame(f);const dt=Math.min(.05,(t-last)/1000||.016);last=t;const off=calm||document.body.classList.contains('still'),q=c.getBoundingClientRect(),g=calm?1:Math.max(0,Math.min(1,(innerHeight-q.top)/(innerHeight*.75))),k=1-Math.exp(-3.4*dt);if(!off)clock+=dt;v=calm?1:v+(g-v)*k;x+=((off?0:px*.55+Math.sin(clock*.5)*.45)-x)*k;y+=((off?0:py*.4+Math.sin(clock*.37)*.3)-y)*k;const e=1-v*v*(3-2*v),b=1.05+e*.16+.012*Math.sin(clock*.3);
 bk.style.transform=`translate3d(${(-x*.35).toFixed(3)}%,${(-y*.3).toFixed(3)}%,0) scale(${b})`;fr.style.transform=`translate3d(${(x*.35).toFixed(3)}%,${(y*.25).toFixed(3)}%,0) scale(${b*(1.016+e*.012)})`};
